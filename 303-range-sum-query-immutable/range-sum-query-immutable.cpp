@@ -2,11 +2,11 @@ class NumArray {
     vector<int> prefix;
 public:
     NumArray(vector<int>& nums) {
-        int n = nums.size(), sum = 0;
+        int n = nums.size();
         prefix.resize(n);
-        for(int i = 0; i < n; i++) {
-            sum = sum + nums[i];
-            prefix[i] = sum;
+        prefix[0] = nums[0];
+        for(int i = 1; i < n; i++) {
+           prefix[i] = prefix[i-1] + nums[i];
         }
     }
     
